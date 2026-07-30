@@ -4,6 +4,10 @@ Turn a long recording into **branded, captioned course lessons and short social 
 deliver them (optionally straight into a GoHighLevel membership as a draft course). Built for
 developers and operators who want to repurpose webinars, talks, and Zoom recordings at scale.
 
+## Repository status
+
+This repository contains the original video-processing engine and its documentation.
+
 > **Licensing, read first.** This project's code is **MIT**. It renders on **Remotion**, which
 > is *source-available, not MIT*: free for individuals, non-profits, and companies of 3 or fewer
 > employees (and non-commercial evaluation), but a **paid Company License is required for companies
