@@ -30,7 +30,7 @@
     "clone": "node engine/clone/cli.mjs"
   },
   "dependencies": {
-    "@remotion/cli": "4.0.541",
+    "@remotion/cli": "4.0.549",
     "@remotion/google-fonts": "4.0.541",
     "react": "19.3.1",
     "react-dom": "19.3.1",
