@@ -1,0 +1,4 @@
+interface:
+  display_name: "Storyboard Director"
+  short_description: "Plan shootable scenes from a brief or script"
+  default_prompt: "Use $storyboard-director to board a 15-second portrait demo of folding a paper bookmark."

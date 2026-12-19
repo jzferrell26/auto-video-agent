@@ -1,0 +1,4 @@
+interface:
+  display_name: "HeyGen Creator"
+  short_description: "Plan consented voice and avatar video production"
+  default_prompt: "Use $heygen-creator to explain a dry run for an invented script without reading credentials, uploading files or spending credits."

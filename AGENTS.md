@@ -11,6 +11,7 @@ and keep those entry points thin. No personal agent setup or extra plugin is req
 2. Inspect `git status --short`. Preserve existing user changes and stay within the
    requested task. For contributions, follow [CONTRIBUTING.md](CONTRIBUTING.md).
 3. Read the matching reference before acting:
+   - Choosing or installing a video skill: [skill guide](docs/skills.md). The full instructions live in `.agents/skills/<name>/SKILL.md`. Claude Code project entries point to those files.
    - Setup, missing dependencies or first render: [getting started](docs/getting-started.md).
    - Planning and rehearsal: [storyboard](docs/creator-storyboard.md), [scene patterns](docs/creator-scenes.md) and [performance](docs/creator-performance.md).
    - Reels and motion graphics: [style guide](docs/reel-styles.md). Anchor graphics to the edited words.

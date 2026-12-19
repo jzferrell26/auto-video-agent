@@ -1,0 +1,4 @@
+interface:
+  display_name: "Motion Graphics"
+  short_description: "Design and time legible overlays and transitions"
+  default_prompt: "Use $motion-graphics to plan a label appearing on the word Fold at 1.5 seconds and clearing at 3 seconds at 30 fps."

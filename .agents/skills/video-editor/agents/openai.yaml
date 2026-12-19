@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Editor"
+  short_description: "Cut recordings and retime captions and inserts"
+  default_prompt: "Use $video-editor to plan a clean cut of a four-second test clip, dropping the second from 1 to 2 at 30 fps."
