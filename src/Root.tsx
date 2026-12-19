@@ -1,3 +1,4 @@
+import { ReelStyle, reelMetadata } from "../engine/remotion/ReelStyle";
 import { Composition } from "remotion";
 import { BrandedShort, calculateBrandedShortMetadata, type BrandedShortProps } from "../engine/remotion/BrandedShort";
 import { CaptionedShort, calculateCaptionedMetadata } from "../engine/remotion/CaptionedShort";
@@ -56,6 +57,10 @@ export const Root = () => (
     <Composition id="CaptionedShort" component={CaptionedShort} fps={30} width={1080} height={1920}
       durationInFrames={114} calculateMetadata={calculateCaptionedMetadata}
       defaultProps={{ eyebrow: "SYNTHETIC DEMO", audio: "demo/audio.wav", captions }} />
+    <Composition id="ReelStyle" component={ReelStyle} fps={30} width={1080} height={1920}
+      durationInFrames={180} calculateMetadata={reelMetadata}
+      defaultProps={{ style: "Checklist", videoSrc: "demo/source.mp4", fps: 30, durationInFrames: 180,
+        captions, cues: [{ move: "headline", frame: 0, lines: ["Try a new edit"] }] }} />
     <Composition id="SplicedShort" component={SplicedShort} fps={30} width={1080} height={1920}
       durationInFrames={180} calculateMetadata={calculateSplicedShortMetadata} defaultProps={spliced} />
   </>

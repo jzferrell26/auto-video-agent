@@ -49,6 +49,9 @@ describe("external delivery safety", () => {
 });
 
 describe("repository hygiene", () => {
+  test.each(["tmp/brief.md", "a/cues.csv", "edit/cut-map.json", "build/assets.js", "review.json"])("blocks local job data %s", path => {
+    expect(inspectFile(path, "")).not.toEqual([]);
+  });
   test.each([".env", "folder/.env.local", "public/image.png", "brand-props/job.json", "_sources/file.txt", "key.pem", "x.transcript.txt", "lesson.words.json"])("rejects private artifact %s", (path) => {
     expect(inspectFile(path, "")).not.toEqual([]);
   });

@@ -1,59 +1,38 @@
-# Third-party licenses and media rights
+# Licensing and media rights
 
-The [MIT license](LICENSE) covers this project's own source code and documentation.
-It does not replace dependency licenses or grant rights to input recordings, fonts,
-logos, music, stock footage, voices, likenesses or model weights.
+## Reusing this project
+
+The [MIT License](LICENSE) applies to the original code, documentation and synthetic example files in this repository. The package metadata uses the same [MIT identifier](https://opensource.org/license/mit).
+
+- **When sharing source code**, keep the copyright and permission notice with copies or substantial portions of the software. The simplest way is to keep the full `LICENSE` file.
+- **When distributing an installed application**, check the licenses and required notices for the dependencies, fonts, models and binaries you include. The lockfile identifies the npm packages downloaded during installation.
+- **When delivering a finished video**, check the rendering tool's terms and the rights to the footage, music, logos, voices and likenesses used in the edit. This repository supplies no permissions for those materials.
 
 ## Remotion
 
-The Remotion packages this project installs (remotion, @remotion/cli and
-@remotion/google-fonts, currently version 4.0.541) carry the Remotion License, not MIT.
-Each package ships it as LICENSE.md. Read `node_modules/remotion/LICENSE.md` for the
-version you actually install.
+The lockfile pins `remotion` and `@remotion/cli` to 4.0.550. Both packages ship the Remotion License. After `npm ci`, read `node_modules/remotion/LICENSE.md` and `node_modules/@remotion/cli/LICENSE.md`.
 
-The Remotion license is between you and Remotion. This project's MIT license does not give
-you any Remotion rights. The 4.0.541 license says you can use Remotion for free if you are:
+For this version, the Free License eligibility section covers individuals, for-profit organizations with up to three employees, nonprofit organizations and noncommercial evaluation. Other users need a Company License. The terms also restrict distributing a derivative of Remotion for sale or licensing. Review the installed text for the exact conditions.
 
-- an individual
-- a for-profit organization with up to 3 employees
-- a non-profit or not-for-profit organization
-- evaluating whether Remotion is a good fit, and not yet using it in a commercial way
+The `@remotion/google-fonts` **loader** at 4.0.550 ships under MIT. See `node_modules/@remotion/google-fonts/LICENSE.md`. Each downloaded font has its own terms.
 
-Everyone else needs a Company License from Remotion. That license text also does not allow
-copying or modifying Remotion code to sell, rent, license, relicense or sublicense your own
-version of Remotion. Remotion also publishes
-[license](https://www.remotion.dev/docs/license) and
-[pricing](https://www.remotion.dev/docs/license/pricing) pages.
+Check the [Remotion licensing guide](https://www.remotion.dev/docs/license) and the package license again when upgrading. If your use is unclear, ask Remotion or your counsel.
 
-Terms change between versions. The 4.0.541 license says it will change slightly in
-Remotion 5.0, and Remotion's website describes terms that take effect with 5.0.
-Check the license file that ships with the version you install, and ask Remotion or your own
-counsel if you are not sure which group you are in. Schools, universities and employers can
-have their own rules, so check before using this template for class or client work.
+## Other dependencies and assets
 
-## Other dependencies
+| Component | Where to check |
+| --- | --- |
+| React, React DOM and Zod | MIT notices in the installed packages |
+| TypeScript | Apache-2.0 and the notices in the installed compiler and platform packages |
+| Vitest, its V8 coverage provider and React type definitions | MIT notices in the installed packages |
+| FFmpeg and ffprobe | [FFmpeg licensing guide](https://ffmpeg.org/legal.html) and the terms of each build. Check both tools you install separately and binaries supplied by dependencies. Build options can change which terms apply. |
+| Cormorant Garamond, DM Sans, Barlow and Barlow Condensed | SIL Open Font License files in the upstream font distributions |
+| Optional faster-whisper | MIT for the project code. Check the terms of each model you download. |
+| Node.js, Python and transitive dependencies | Installed license files and bundled third-party notices |
 
-| Dependency or asset | License source |
-|---|---|
-| React and React DOM | MIT, included in their installed packages |
-| Zod | MIT, included in its installed package |
-| TypeScript | Apache-2.0, including the platform binary packages it installs for your computer (@typescript/typescript-*); each ships its own LICENSE and NOTICE.txt |
-| FFmpeg | LGPL/GPL and optional nonfree build constraints; the FFmpeg that Remotion installs and any FFmpeg you install yourself each have their own build and license terms, so inspect the one you use |
-| faster-whisper | MIT for the project code; check each downloaded model's terms separately |
-| Cormorant Garamond, DM Sans, Barlow and Barlow Condensed | SIL Open Font License in the upstream font distributions |
-| Node.js and Python | Runtime licenses and bundled third-party notices |
-| Development dependencies | Their installed LICENSE/NOTICE files and package metadata |
+This overview covers the main components. Check the exact contents of any bundle you distribute.
 
-Dependencies are installed from their package providers, not vendored as source here.
-This notice is an overview, not an exhaustive dependency license inventory or legal advice.
-Keep upstream license and attribution files if you redistribute dependencies, fonts or binaries.
+## Optional services
 
-## User-supplied assets and external services
-
-You are responsible for permission to edit and distribute your recordings and assets,
-including client consent and music synchronization rights. No client footage, music,
-transcripts, account credentials or proprietary brand assets are included.
-
-Optional GoHighLevel delivery is subject to that service's terms, your account permissions
-and any current API limits. Uploads transfer your files to an external service even when
-the course remains a draft. See [the delivery guide](docs/ghl-delivery.md).
+- [HeyGen](https://www.heygen.com/terms) uses your account, voice and avatar. Follow the [consent and setup guide](docs/clone-video.md) before uploading audio or requesting a render. The configuration examples contain placeholder IDs.
+- GoHighLevel delivery uses your account permissions and service terms. Uploads transfer files to the service even when the course remains a draft. Review the [delivery guide](docs/ghl-delivery.md) first.

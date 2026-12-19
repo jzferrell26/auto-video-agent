@@ -1,0 +1,117 @@
+[
+  {
+    "word": "Mix",
+    "start": 0,
+    "end": 0.5
+  },
+  {
+    "word": "teal",
+    "start": 0.5,
+    "end": 1
+  },
+  {
+    "word": "with",
+    "start": 1,
+    "end": 1.5
+  },
+  {
+    "word": "just",
+    "start": 1.5,
+    "end": 2
+  },
+  {
+    "word": "two",
+    "start": 2,
+    "end": 2.5
+  },
+  {
+    "word": "colors",
+    "start": 2.5,
+    "end": 3
+  },
+  {
+    "word": "Start",
+    "start": 3,
+    "end": 3.5
+  },
+  {
+    "word": "with",
+    "start": 3.5,
+    "end": 4
+  },
+  {
+    "word": "blue",
+    "start": 4,
+    "end": 4.5
+  },
+  {
+    "word": "Then",
+    "start": 4.5,
+    "end": 5
+  },
+  {
+    "word": "add",
+    "start": 5,
+    "end": 5.5
+  },
+  {
+    "word": "green",
+    "start": 5.5,
+    "end": 6
+  },
+  {
+    "word": "a",
+    "start": 6,
+    "end": 6.5
+  },
+  {
+    "word": "little",
+    "start": 6.5,
+    "end": 7
+  },
+  {
+    "word": "at",
+    "start": 7,
+    "end": 7.5
+  },
+  {
+    "word": "a",
+    "start": 7.5,
+    "end": 8
+  },
+  {
+    "word": "time",
+    "start": 8,
+    "end": 8.5
+  },
+  {
+    "word": "Stop",
+    "start": 8.5,
+    "end": 9
+  },
+  {
+    "word": "when",
+    "start": 9,
+    "end": 9.5
+  },
+  {
+    "word": "the",
+    "start": 9.5,
+    "end": 10
+  },
+  {
+    "word": "shade",
+    "start": 10,
+    "end": 10.5
+  },
+  {
+    "word": "looks",
+    "start": 10.5,
+    "end": 11
+  },
+  {
+    "word": "right",
+    "start": 11,
+    "end": 11.5
+  }
+]

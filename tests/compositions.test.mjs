@@ -23,6 +23,7 @@ function propKeys(file, typeName) {
 }
 
 const SOURCES = {
+  ReelStyle: ["ReelStyle.tsx", "ReelProps"],
   BrandedShort: ["BrandedShort.tsx", "BrandedShortProps"],
   CourseCover: ["CourseCover.tsx", "CourseCoverProps"],
   LessonVideo: ["LessonVideo.tsx", "LessonVideoProps"],

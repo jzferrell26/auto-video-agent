@@ -5,7 +5,8 @@ import { ROOT, main } from "../engine/pipeline/runtime.mjs";
 
 export function inspectFile(path, content) {
   const findings = [];
-  if (/(^|\/)(?:node_modules|public|brand-props|_sources|sources|out|renders|library|clone-private|\.aws|\.gcp)\//.test(path)) findings.push("generated/private directory");
+  if (/(^|\/)(?:node_modules|public|brand-props|_sources|sources|out|renders|library|tmp|build|clone-private|\.aws|\.gcp)\//i.test(path)) findings.push("generated/private directory");
+  if (/(^|\/)(?:cues\.(?:csv|json)|cut-map\.json|EDITING-STYLE\.md|review\.json)$/i.test(path)) findings.push("local edit data");
   if (/\.(?:mp4|mov|webm|wav|mp3|m4a|pem|key|p12|pfx|srt|vtt)$/i.test(path)) findings.push("media, captions or key file");
   if (/(^|\/)\.env(?:\..+)?$/.test(path) && !path.endsWith(".example")) findings.push("environment file");
   if (/(^|\/)(?:credentials|serviceAccount[^/]*)\.json$/.test(path)) findings.push("credential file");

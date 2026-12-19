@@ -1,0 +1,107 @@
+{
+  "type-cut": {
+    "label": {
+      "lines": [
+        "Color study",
+        "Teal"
+      ]
+    },
+    "masks": {
+      "lines": [
+        "BLUE",
+        "AND",
+        "GREEN"
+      ]
+    },
+    "instruction": {
+      "lines": [
+        "Add green",
+        "slowly"
+      ]
+    },
+    "closing stack": {
+      "lines": [
+        "Stop at",
+        "teal"
+      ]
+    }
+  },
+  "pinboard": {
+    "banner": {
+      "lines": [
+        "Test palette",
+        "Two colors"
+      ]
+    },
+    "framed insert": {
+      "asset": "green.mp4"
+    },
+    "card one": {
+      "lines": [
+        "Blue"
+      ]
+    },
+    "card two": {
+      "lines": [
+        "Green"
+      ]
+    }
+  },
+  "journal": {
+    "heading": {
+      "lines": [
+        "A little",
+        "color"
+      ]
+    },
+    "pill": {
+      "lines": [
+        "Blue first"
+      ]
+    },
+    "pill two": {
+      "lines": [
+        "Now green"
+      ]
+    }
+  },
+  "field-notes": {
+    "headline": {
+      "lines": [
+        "Mix teal"
+      ]
+    },
+    "lead one": {
+      "lines": [
+        "Step one",
+        "Blue"
+      ]
+    },
+    "second lead": {
+      "lines": [
+        "Step two",
+        "Green"
+      ]
+    },
+    "stack": {
+      "lines": [
+        "A cooler",
+        "shade"
+      ]
+    }
+  },
+  "spotlight": {
+    "hook": {
+      "lines": [
+        "Mixing",
+        "teal"
+      ]
+    },
+    "first detail": {
+      "asset": "blue.mp4"
+    },
+    "second detail": {
+      "asset": "green.mp4"
+    }
+  }
+}

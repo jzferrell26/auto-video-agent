@@ -1,6 +1,6 @@
 # auto-video-agent
 
-Turn your recordings into captioned lessons and social clips with your own branding.
+Turn recordings into captioned reels and lessons with Remotion and FFmpeg. Work from the command line or use Codex, Claude Code or Cursor to plan an edit and render it locally.
 
 [![CI](https://github.com/jzferrell26/auto-video-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jzferrell26/auto-video-agent/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/github/package-json/v/jzferrell26/auto-video-agent)](package.json)
@@ -8,7 +8,7 @@ Turn your recordings into captioned lessons and social clips with your own brand
 
 ## Quickstart
 
-Install [Node.js 22+](https://nodejs.org/en/download) and Git. Then run:
+Install Git and [Node.js](https://nodejs.org/en/download) (22.12+ on the 22 line, or 24 LTS). The first render downloads a browser and fonts. You can try it without footage, FFmpeg, API keys or a paid account.
 
 ```bash
 git clone https://github.com/jzferrell26/auto-video-agent.git
@@ -18,149 +18,130 @@ npm run check
 npm run demo
 ```
 
-The demo creates a silent, text-only MP4 at `out/demo-<unique-id>/demo.mp4`.
-No footage, API keys, paid AI account, or FFmpeg installation is needed for this first render.
-The first render downloads a browser runtime and fonts, so internet access is required.
+Open the silent MP4 at the path printed in your terminal, `out/demo-<unique-id>/demo.mp4`. To preview the compositions interactively, run `npm run studio`.
 
-Use **Use this template > Create a new repository** if you want your own student copy.
-Replace the links and CODEOWNERS identity in that copy.
+[Creator kit](#creator-kit) · [Install](#install) · [Usage](#usage) · [Configuration](#configuration) · [AI assistants](#use-with-ai-assistants) · [License](#license)
 
-[Features](#features) · [Install](#install) · [Usage](#usage) · [Configuration](#configuration) · [AI assistants](#use-with-ai-assistants) · [Contributing](#contributing) · [License](#license)
+## Creator kit
 
-## Features
+| What you want to do | Where to start |
+| --- | --- |
+| Plan a shoot | Pick one of [18 scene patterns](docs/creator-scenes.md) and fill in the [storyboard](docs/creator-storyboard.md). |
+| Direct a performance | Rehearse eyelines, pauses and matching actions with the [worked example](docs/creator-performance.md). |
+| Edit a reel | Choose [one of six styles](docs/reel-styles.md) and time titles, inserts and captions to specific words. |
+| Cut a talk or lesson | Use [frame-based cuts](docs/vsl-editing-toolkit.md) to remove sections and update word timings. |
+| Make a talking-head short | Bring your own consented voice and avatar to the [optional HeyGen workflow](docs/clone-video.md). |
+| Check a final export | Use [technical checks and a viewing checklist](docs/video-editing-qa.md) to review timing, sound and privacy. |
 
-- Create animated text shorts from an editable JSON brief.
-- Render the same brief in vertical, square and landscape formats.
-- Cut lessons from a recording with an explicit timestamp map.
-- Burn word-timed captions into lessons, voiceovers and short clips.
-- Customize colors, logos, titles and copy per job.
-- Generate synthetic practice footage without sharing client recordings.
-- Preview optional GoHighLevel delivery locally before explicitly authorizing uploads.
-- Optionally turn an approved script into a talking-head Short with your own consented
-  HeyGen voice clone and avatar look ([clone video guide](docs/clone-video.md)).
-
-This is a file-driven toolkit, not an autonomous video director. You choose the cuts,
-review captions and approve the results. It does not generate a script, select highlights,
-guarantee conversions, or publish content automatically.
+You choose the cuts and approve each result. The examples generate practice media on your machine from invented scripts, gradients, test patterns and tones.
 
 ## Install
 
-The quickstart installs the included Remotion host and pinned npm dependencies.
-For Studio, run `npm run studio`.
+The quickstart uses `npm ci` to install the locked npm dependencies. Add tools for the tasks you want to try.
 
-For recording-based lessons and synthetic footage, install [FFmpeg](https://ffmpeg.org/download.html)
-and ensure both `ffmpeg` and `ffprobe` are on PATH.
+| Task | Additional requirements |
+| --- | --- |
+| Cut footage or run the media demos | [FFmpeg](https://ffmpeg.org/download.html) and ffprobe on your PATH. For the reel demos, use a build with libx264 and the gradients filter. |
+| Plan reel graphics | [Python](https://www.python.org/downloads/) 3.9+ with the standard library |
+| Transcribe recordings locally | Python 3.11+ and `faster-whisper` in a virtual environment |
 
-For optional local transcription, install Python 3.11+ and `faster-whisper` in a virtual
-environment. See [setup and troubleshooting](docs/getting-started.md). You do not need
-Python for the text demo.
+Run `node engine/pipeline/vsl/check-toolchain.mjs` to check that Node can launch FFmpeg and ffprobe. See [setup and troubleshooting](docs/getting-started.md) for installation help.
 
 ## Usage
 
-### Make a short in three formats
+### Compare two edits of the same script
 
-Render the included brief with a new output name:
+With FFmpeg and Python installed, render Checklist and Spotlight.
+
+```bash
+npm run demo:creator
+npm run demo:creator -- spotlight
+```
+
+Each command prints the path to a silent 12-second MP4 and a cue sheet under `out/`. Watch how Checklist builds numbered steps while Spotlight cuts to details. Try `type-cut`, `pinboard`, `journal` or `field-notes` next. Follow the [reel walkthrough](docs/reel-styles.md) to substitute your footage and words.
+
+### Test a cut
+
+```bash
+npm run demo:cut
+```
+
+The command trims a four-second test pattern to three seconds and writes a technical review alongside the MP4. Check the cut and listen to the tone. For your own edits, see [cut and verification commands](docs/vsl-editing-toolkit.md).
+
+### Render a short in three formats
 
 ```bash
 npm run render:platforms -- engine/examples/demo-short.json practice
 ```
 
-Outputs: `out/practice-9x16.mp4`, `out/practice-1x1.mp4`, and
-`out/practice-16x9.mp4`. Use a new slug for another run; scripts refuse to replace outputs.
+Look for `out/practice-9x16.mp4`, `out/practice-1x1.mp4` and `out/practice-16x9.mp4`. Use a new name in place of `practice` for each subsequent render to preserve earlier files.
 
-### Practice cutting lessons
-
-With FFmpeg installed:
+### Build two practice lessons
 
 ```bash
 npm run demo:media
 npm run build:lessons -- public/demo/source.mp4 public/demo/captions.json engine/examples/demo-course.json practice
 ```
 
-This creates two lessons under `out/lessons/`. The practice source uses a test pattern
-and test tone. Its captions are invented, not a transcription.
+Open `out/lessons/` to see the lessons. The captions use invented text. To preview the optional GoHighLevel import plan locally, run `npm run deliver:ghl -- engine/examples/demo-course.json practice`. See the [delivery guide](docs/ghl-delivery.md) before enabling any uploads.
 
-### Inspect optional delivery
-
-Preview the delivery plan locally:
+### Use your own HeyGen avatar
 
 ```bash
-npm run deliver:ghl -- engine/examples/demo-course.json practice
+npm run clone -- --help
 ```
 
-This defaults to a local preview. It does not read delivery credentials, render, upload,
-or import. Actual delivery is an advanced, opt-in workflow described in
-[the delivery guide](docs/ghl-delivery.md).
-
-### Optional: clone video
-
-With written consent from the person being cloned (yourself included), your own HeyGen
-account, voice clone and avatar look, `npm run clone` runs an audio-first route from an
-approved script to a 9:16 Short. Paid and uploading steps only preview until you add
-`--run`. Start with [the clone video guide](docs/clone-video.md).
+Start with the [consent and setup guide](docs/clone-video.md). Supply a written consent record, an approved script and an existing professional voice clone and avatar look in your HeyGen account. Review the mastered audio before generating lip-sync. Speech, upload and lip-sync commands preview by default. Adding `--run` can send data to HeyGen or spend credits.
 
 ## Configuration
 
-Your theme, logo and content belong in job JSON, not the engine. Copy examples into
-`brand-props/` for local customization; keep your recordings in `_sources/`.
-Both directories, `public/`, and `out/` are ignored by Git.
+Keep recordings in `_sources/`, job JSON in `brand-props/`, render assets in `public/` and results in `out/`. Store HeyGen configuration and consent records in `clone-private/`. Git ignores these directories. Keep sensitive files out of assistant sessions and shared logs.
 
-The optional delivery adapter reads `GHL_LOCATION_ID` and `GHL_PIT` from your
-environment or ignored `.env`, and the optional clone module reads `HEYGEN_API_KEY`.
-All default to unset. No credentials are needed for local rendering.
+Local rendering needs no credentials. Set only the options you use in the environment or an ignored `.env` file. All four values in [.env.example](.env.example) default to unset.
 
-See [the engine reference](engine/README.md) for compositions, commands and data formats,
-and [safe student workflows](docs/student-workflow.md) for privacy and review checkpoints.
+| Variable | Purpose |
+| --- | --- |
+| `HEYGEN_API_KEY` | Key for your HeyGen account |
+| `GHL_LOCATION_ID`, `GHL_PIT` | Location ID and private integration token for optional GoHighLevel delivery |
+| `VIDEO_ARCHIVE_DIR` | Absolute path for the optional archive command |
+
+See the [engine reference](engine/README.md) for commands, compositions and input formats, and the [recording workflow](docs/student-workflow.md) for privacy and review checkpoints.
 
 ## Use with AI assistants
 
-Open the repository root (the folder containing `package.json`) in your coding assistant.
-The project includes shared setup, privacy and verification instructions:
+Open the folder containing `package.json` in your assistant. No extra plugin is required. Keep permission controls enabled.
 
-| Assistant | Project entry point |
-|---|---|
+| Assistant | Project instructions |
+| --- | --- |
 | Codex | [AGENTS.md](AGENTS.md) |
-| Claude Code | [CLAUDE.md](CLAUDE.md), which imports AGENTS.md |
-| Cursor Agent | [project-guide.mdc](.cursor/rules/project-guide.mdc), which points to AGENTS.md |
+| Claude Code | [CLAUDE.md](CLAUDE.md) imports the shared guide. |
+| Cursor | [Project rule](.cursor/rules/project-guide.mdc) points to the shared guide. |
 
-No custom plugins, global rules or personal agent configuration are required. You still
-need your chosen assistant installed and its normal account/access. Keep its permission
-controls enabled. Project instructions do not prevent every unsafe action.
-
-Start a fresh session after updating the instruction files. Before giving the assistant
-private media, try this with the public demo:
+Try this prompt in a fresh session.
 
 ```text
-Read AGENTS.md and README.md. Name the project instruction files you loaded,
-the verification commands, and the actions that require my approval.
-Then check prerequisites, install the locked npm dependencies if needed,
-run npm run check and npm run demo, and tell me the output path.
-Use only the included synthetic examples. Do not upload or publish anything.
+Read AGENTS.md and README.md. Check prerequisites and install the locked
+npm dependencies if needed. Run npm run check and npm run demo.
+Tell me where to find the MP4. Use only synthetic examples and keep all
+renders local. Do not upload or publish anything.
 ```
 
-If the assistant does not load the guide, explicitly attach `AGENTS.md` and ask it to
-read it before continuing. In Claude Code, `/context` shows which instruction files
-loaded under Memory files; in Cursor, check the active project rules. Plain chat/API
-clients without repository access need you to supply the instructions yourself.
+Once FFmpeg and Python are available, try an edit.
 
-Discovery references: [Codex instructions](https://developers.openai.com/codex/guides/agents-md),
-[Claude Code memory](https://code.claude.com/docs/en/memory), and
-[Cursor rules](https://cursor.com/docs/rules). These files use the documented formats;
-check loading in your installed client rather than assuming identical behavior everywhere.
+```text
+Read docs/reel-styles.md. Run npm run demo:creator -- pinboard and
+npm run demo:cut. Show me the output paths, explain when one graphic
+appears, and list the checks that need human review. Keep everything local.
+```
+
+If the assistant misses the guide, attach `AGENTS.md` directly. For troubleshooting, see [Codex instructions](https://developers.openai.com/codex/guides/agents-md), [Claude Code memory](https://code.claude.com/docs/en/memory) and [Cursor rules](https://cursor.com/docs/rules).
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Run `npm run check` before opening a pull request.
-Use [SUPPORT.md](SUPPORT.md) for help and [SECURITY.md](SECURITY.md) for private vulnerability reports.
+To start your own project, choose **Use this template** on GitHub and update the repository links and CODEOWNERS in your copy. For contributions here, follow [CONTRIBUTING.md](CONTRIBUTING.md). See [SUPPORT.md](SUPPORT.md) for help and [SECURITY.md](SECURITY.md) for private reports.
 
 ## License
 
-Project source is licensed under the [MIT License](LICENSE).
+The project's original code, documentation and synthetic example files are licensed under the [MIT License](LICENSE). You can use, modify and redistribute them, including commercially. Include the copyright and permission notice when sharing copies or substantial portions of the software.
 
-Remotion uses a separate source-available license, not MIT. FFmpeg, fonts, model weights,
-music and your own media have separate terms. Read [NOTICE.md](NOTICE.md) before
-commercial use or redistribution. The project license does not license your input media.
-
-Teaching a class or selling a course with this template? Schools, universities and course
-sellers should read [Remotion's license terms](https://www.remotion.dev/docs/license) first:
-whether you can use Remotion for free depends on who you are and how you use it.
+Remotion has a [separate license](https://www.remotion.dev/docs/license). Check [third-party licenses and media rights](NOTICE.md) before client work or redistribution. You supply the rights to your media and any voices or likenesses you use.

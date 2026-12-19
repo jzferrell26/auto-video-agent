@@ -131,6 +131,7 @@ export function validateProps(compositionId, props) {
 
   const errors = [];
   checkFields(composition.props, props, [], errors);
+  if (!errors.length && typeof composition.check === "function") errors.push(...composition.check(props));
 
   // Unknown keys are a warning-shaped error: usually a typo'd prop name that would
   // otherwise be silently ignored by React and produce a subtly wrong render.

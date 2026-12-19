@@ -2,13 +2,21 @@
   "name": "auto-video-agent",
   "version": "0.1.0",
   "private": true,
-  "description": "Student-friendly local video workflows with configurable branding and captions.",
+  "description": "Local video editing toolkit for Codex, Claude Code and Cursor. Create captioned reels and lessons with Remotion, FFmpeg, six motion styles and optional HeyGen avatars.",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=22.0.0" },
+  "engines": { "node": "^22.12.0 || ^24.0.0 || >=26.0.0" },
+  "overrides": {
+    "semver@7.5.3": "7.8.6"
+  },
   "scripts": {
     "studio": "remotion studio src/index.tsx",
     "demo": "node scripts/render-demo.mjs",
+    "demo:creator": "node scripts/creator-proof.mjs",
+    "demo:cut": "node scripts/cut-proof.mjs",
+    "reel:prepare": "node engine/pipeline/reel-styles/prepare.mjs",
+    "cut": "node engine/pipeline/vsl/evergreen-cut.mjs",
+    "verify:master": "node engine/pipeline/vsl/verify-master.mjs",
     "demo:media": "node scripts/prepare-demo.mjs",
     "compositions": "remotion compositions src/index.tsx",
     "build": "remotion bundle src/index.tsx build",
@@ -30,11 +38,11 @@
     "clone": "node engine/clone/cli.mjs"
   },
   "dependencies": {
-    "@remotion/cli": "4.0.541",
-    "@remotion/google-fonts": "4.0.541",
+    "@remotion/cli": "4.0.550",
+    "@remotion/google-fonts": "4.0.550",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.541",
+    "remotion": "4.0.550",
     "zod": "4.6.7"
   },
   "devDependencies": {
