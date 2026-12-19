@@ -10,6 +10,7 @@
     "semver@7.5.3": "7.8.6"
   },
   "scripts": {
+    "skills:install": "node scripts/install-skills.mjs",
     "studio": "remotion studio src/index.tsx",
     "demo": "node scripts/render-demo.mjs",
     "demo:creator": "node scripts/creator-proof.mjs",

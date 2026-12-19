@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video QA"
+  short_description: "Inspect exports for picture, sound and privacy"
+  default_prompt: "Use $video-qa to check a synthetic export locally and separate measured results from pending human review."
