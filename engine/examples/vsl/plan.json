@@ -1,0 +1,10 @@
+{
+  "width": 320,
+  "height": 180,
+  "fps": 30,
+  "durationInFrames": 120,
+  "shots": [{ "id": "palette", "start": 0, "end": 4 }],
+  "cards": [{ "id": "draft", "start": 1, "end": 2, "title": "Today only" }],
+  "overlays": [{ "id": "swatch", "start": 2.25, "end": 3.5, "label": "Teal" }],
+  "soundCues": [{ "time": 1.2, "label": "draft-bell" }]
+}

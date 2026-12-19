@@ -1,3 +1,5 @@
+import { checkReelStyle, reelStyles } from "./reel-style.mjs";
+
 // Single source of truth for the Remotion compositions in this toolkit.
 //
 // Three consumers, so a composition cannot drift from its documentation:
@@ -130,6 +132,31 @@ export const COMPOSITIONS = {
       wordsPerPage: { type: "integer", min: 1 },
       ...DIMENSIONS,
     },
+  },
+
+  ReelStyle: {
+    output: "Vertical video with versioned motion cues, inserts and word-level captions",
+    props: {
+      videoSrc: { type: "string", required: true },
+      style: { type: "enum", values: reelStyles.map(style => style.name), required: true },
+      fps: { type: "number", min: 1, max: 120, required: true },
+      durationInFrames: { type: "integer", min: 1, required: true },
+      accent: { type: "string" },
+      captions: { type: "array", of: WORD_CAPTION, minLength: 1, required: true },
+      cues: {
+        type: "array", required: true, minLength: 1,
+        of: {
+          type: "object",
+          fields: {
+            move: { type: "string", required: true },
+            frame: { type: "integer", min: 0, required: true },
+            lines: { type: "array", of: { type: "string" } },
+            asset: { type: "string" },
+          },
+        },
+      },
+    },
+    check: checkReelStyle,
   },
 
   CaptionedShort: {

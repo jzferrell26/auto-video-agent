@@ -1,0 +1,7 @@
+{
+  "forbiddenPhrases": ["today only"],
+  "forbiddenCues": ["draft-bell"],
+  "minLufs": -24,
+  "maxLufs": -12,
+  "maxPeakDbfs": -1
+}

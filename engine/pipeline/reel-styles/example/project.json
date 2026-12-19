@@ -1,0 +1,26 @@
+{
+  "videoSrc": "palette.mp4",
+  "content": {
+    "headline": {
+      "lines": [
+        "Mix teal"
+      ]
+    },
+    "count": {
+      "lines": [
+        "2",
+        "colors"
+      ]
+    },
+    "steps": {
+      "lines": [
+        "Start with blue"
+      ]
+    },
+    "next step": {
+      "lines": [
+        "Add green"
+      ]
+    }
+  }
+}

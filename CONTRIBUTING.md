@@ -4,7 +4,9 @@ Small, reproducible improvements are welcome. Start with a bug report or proposa
 
 ## Development
 
-Create a short-lived branch from current main. Use Node.js 22 or later and the committed npm lockfile. Run `npm ci`, `npm run check`, and `npm run demo` before opening a pull request. Describe what changed, why, how you tested it, and any compatibility impact. Use a Conventional Commit title such as `fix: validate lesson timestamps`.
+Create a short-lived branch from current main. Use the [supported Node.js version](README.md#quickstart) and committed npm lockfile. Run `npm ci`, `npm run check`, and `npm run demo` before opening a pull request. Describe what changed, why, how you tested it, and any compatibility impact. Use a Conventional Commit title such as `fix: validate lesson timestamps`.
+
+For creator kit changes, run `python -I tests/test_reel_planner.py`, `npm run demo:creator`, and `npm run demo:cut`. Run `npm run build` after editing the host or a composition. Inspect the encoded examples with the [review checklist](docs/video-editing-qa.md).
 
 ## Safe contributions
 

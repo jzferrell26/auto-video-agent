@@ -1,0 +1,185 @@
+{
+  "edition": "public-1",
+  "styles": {
+    "checklist": {
+      "name": "Checklist",
+      "fit": "Explain a process with a count and two steps.",
+      "colors": [
+        "#77EDC3",
+        "#112839"
+      ],
+      "beats": [
+        {
+          "name": "headline",
+          "kind": "title"
+        },
+        {
+          "name": "count",
+          "kind": "pair"
+        },
+        {
+          "name": "steps",
+          "kind": "title"
+        },
+        {
+          "name": "next step",
+          "kind": "title"
+        },
+        {
+          "name": "return",
+          "kind": "clear"
+        }
+      ]
+    },
+    "type-cut": {
+      "name": "Type Cut",
+      "fit": "Alternate a headline with moving type and a summary.",
+      "colors": [
+        "#FF8564",
+        "#26192F"
+      ],
+      "beats": [
+        {
+          "name": "label",
+          "kind": "pair"
+        },
+        {
+          "name": "masks",
+          "kind": "sequence"
+        },
+        {
+          "name": "dialogue",
+          "kind": "clear"
+        },
+        {
+          "name": "instruction",
+          "kind": "stack"
+        },
+        {
+          "name": "closing stack",
+          "kind": "stack"
+        }
+      ]
+    },
+    "pinboard": {
+      "name": "Pinboard",
+      "fit": "Introduce evidence, frame a detail and compare labels.",
+      "colors": [
+        "#FFD47C",
+        "#372446"
+      ],
+      "beats": [
+        {
+          "name": "banner",
+          "kind": "pair"
+        },
+        {
+          "name": "framed insert",
+          "kind": "insert"
+        },
+        {
+          "name": "card one",
+          "kind": "title"
+        },
+        {
+          "name": "card two",
+          "kind": "title"
+        },
+        {
+          "name": "return",
+          "kind": "clear"
+        }
+      ]
+    },
+    "journal": {
+      "name": "Journal",
+      "fit": "Pair a personal observation with quiet labels.",
+      "colors": [
+        "#FFD1D9",
+        "#402637"
+      ],
+      "beats": [
+        {
+          "name": "heading",
+          "kind": "pair"
+        },
+        {
+          "name": "quiet",
+          "kind": "clear"
+        },
+        {
+          "name": "pill",
+          "kind": "title"
+        },
+        {
+          "name": "pill two",
+          "kind": "title"
+        },
+        {
+          "name": "ending",
+          "kind": "clear"
+        }
+      ]
+    },
+    "field-notes": {
+      "name": "Field Notes",
+      "fit": "Walk through a process with numbered headings and resets.",
+      "colors": [
+        "#FFE479",
+        "#1F3326"
+      ],
+      "beats": [
+        {
+          "name": "headline",
+          "kind": "title"
+        },
+        {
+          "name": "wide",
+          "kind": "clear"
+        },
+        {
+          "name": "lead one",
+          "kind": "pair"
+        },
+        {
+          "name": "second lead",
+          "kind": "pair"
+        },
+        {
+          "name": "stack",
+          "kind": "stack"
+        }
+      ]
+    },
+    "spotlight": {
+      "name": "Spotlight",
+      "fit": "Show two details, then call attention to individual words.",
+      "colors": [
+        "#AFE1FF",
+        "#1E2451"
+      ],
+      "beats": [
+        {
+          "name": "hook",
+          "kind": "pair"
+        },
+        {
+          "name": "return",
+          "kind": "clear"
+        },
+        {
+          "name": "first detail",
+          "kind": "insert"
+        },
+        {
+          "name": "second detail",
+          "kind": "insert"
+        },
+        {
+          "name": "ending",
+          "kind": "clear"
+        }
+      ]
+    }
+  }
+}
