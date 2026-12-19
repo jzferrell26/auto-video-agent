@@ -1,0 +1,4 @@
+interface:
+  display_name: "Performance Director"
+  short_description: "Rehearse delivery, eyelines, gestures and pauses"
+  default_prompt: "Use $performance-director to rehearse a presenter saying \"Line up the edges, then press the fold\" while keeping the hands visible."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reel Editor"
+  short_description: "Shape portrait edits with six word-timed styles"
+  default_prompt: "Use $reel-editor to compare Checklist and Spotlight on the synthetic palette example and recommend one."

@@ -109,6 +109,8 @@ See the [engine reference](engine/README.md) for commands, compositions and inpu
 
 ## Use with AI assistants
 
+**[Seven ready-to-use skills](docs/skills.md)** cover storyboards, performance, editing, reels, motion graphics, HeyGen and export QA. Try `$storyboard-director` in Codex or `/storyboard-director` in Claude Code or Cursor with a short brief. For other projects, use `npm run skills:install -- all --global` once. See the [skill guide](docs/skills.md) for previews and selective installation.
+
 Open the folder containing `package.json` in your assistant. No extra plugin is required. Keep permission controls enabled.
 
 | Assistant | Project instructions |
