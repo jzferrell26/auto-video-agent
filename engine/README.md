@@ -1,6 +1,6 @@
 # Engine reference
 
-The root project registers all six components in `src/Root.tsx`. No separate host
+The root project registers all seven components in `src/Root.tsx`. No separate host
 project or private repository is required.
 
 ## Commands
@@ -13,6 +13,10 @@ from the root, not from `engine/`.
 | `npm run studio` | Local Remotion editor |
 | `npm run compositions` | Registered composition metadata |
 | `npm run demo` | New text-only demo render |
+| `npm run demo:creator -- [style]` | Silent [reel and cue sheet](../docs/reel-styles.md) |
+| `npm run reel:prepare -- <plan> <words> <project> <new-props>` | Convert a timed reel plan into validated props |
+| `npm run demo:cut` | Synthetic presentation cut and technical checks |
+| `npm run cut` / `npm run verify:master` | [Cut and verify](../docs/vsl-editing-toolkit.md) a local video with matching edit data |
 | `npm run demo:media` | Six-second synthetic video, audio and invented captions |
 | `npm run render:platforms -- <brief.json> <slug>` | Three aspect-ratio renders |
 | `npm run build:lessons -- <video> <words.json> <map.json> <slug>` | Clipped, captioned lessons |
@@ -41,6 +45,7 @@ may leave partial files; inspect them before deliberately removing or retrying.
 | `CourseCover` | Still image | Still course cover image |
 | `LessonVideo` | Video | Lesson: intro card, footage with burned-in captions, outro card |
 | `MicroClip` | Video | Vertical clip: footage in a framed 9:16 layout with large captions |
+| `ReelStyle` | Video | Vertical video with versioned motion cues, inserts and word-level captions |
 | `CaptionedShort` | Video | Caption-first short: your voiceover audio with burned-in word captions |
 | `SplicedShort` | Video | 9:16 short spliced from several takes: reframe, punch-ins, captions, cutaway scenes |
 
@@ -108,6 +113,20 @@ Vertical clip: footage in a framed 9:16 layout with large captions
 | `wordsPerPage` | integer | no | >= 1 |
 | `width` | integer | no | >= 16 |
 | `height` | integer | no | >= 16 |
+
+#### `ReelStyle`
+
+Vertical video with versioned motion cues, inserts and word-level captions
+
+| Prop | Type | Required | Constraint |
+|---|---|---|---|
+| `videoSrc` | string | yes | none |
+| `style` | `Checklist` \| `Type Cut` \| `Pinboard` \| `Journal` \| `Field Notes` \| `Spotlight` | yes | none |
+| `fps` | number | yes | >= 1, <= 120 |
+| `durationInFrames` | integer | yes | >= 1 |
+| `accent` | string | no | none |
+| `captions` | { word, startMs, endMs }[] | yes | >= 1 item(s) |
+| `cues` | { move, frame, lines, asset }[] | yes | >= 1 item(s) |
 
 #### `CaptionedShort`
 
@@ -250,7 +269,7 @@ Theme keys are `cream`, `slate`, `teal`, `gold`, and `sage`, each a CSS color.
 The shared fonts are Cormorant Garamond and DM Sans. Font loading can require network
 access. A logo is optional; no real brand assets are bundled.
 
-Media paths in composition props are relative to `public/`, or explicit remote URLs.
+ReelStyle accepts only relative media paths under `public/`. Other compositions may also accept explicit remote URLs.
 Prefer local assets and never include credentials or signed URLs in committed props.
 Only use trusted assets and configurations. These tools are not a secure hosted
 rendering service for arbitrary submissions.

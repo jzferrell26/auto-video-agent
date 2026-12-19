@@ -12,6 +12,9 @@ and keep those entry points thin. No personal agent setup or extra plugin is req
    requested task. For contributions, follow [CONTRIBUTING.md](CONTRIBUTING.md).
 3. Read the matching reference before acting:
    - Setup, missing dependencies or first render: [getting started](docs/getting-started.md).
+   - Planning and rehearsal: [storyboard](docs/creator-storyboard.md), [scene patterns](docs/creator-scenes.md) and [performance](docs/creator-performance.md).
+   - Reels and motion graphics: [style guide](docs/reel-styles.md). Anchor graphics to the edited words.
+   - Cutting a talk or checking an export: [cut tools](docs/vsl-editing-toolkit.md) and [media QA](docs/video-editing-qa.md).
    - Compositions, captions, cuts, input schemas or CLI commands: [engine reference](engine/README.md).
    - Real recordings, transcripts or final video review: [student workflow](docs/student-workflow.md).
    - Any GoHighLevel delivery work: [delivery guide](docs/ghl-delivery.md).
@@ -22,26 +25,29 @@ and keep those entry points thin. No personal agent setup or extra plugin is req
 
 ## Commands and project boundaries
 
-Run commands from the repository root. Use Node.js 22+ and `npm ci` with the committed
+Run commands from the repository root. Use Node.js 22.12+ on the 22 line or 24 LTS and `npm ci` with the committed
 lockfile. [package.json](package.json) is authoritative for available npm scripts.
 
 - `npm run check`: TypeScript, generated-docs check, tests and repository hygiene checks.
 - `npm run docs`: regenerate the composition tables in `engine/README.md` from
   `engine/compositions.mjs`, the registry that also validates props before a render.
 - `npm run demo`: silent text-only MP4 in a fresh `out/demo-<unique-id>/` directory.
+- `npm run demo:creator` renders a synthetic reel with Python 3.9+, FFmpeg and ffprobe.
+  Use `npm run demo:cut` for a test pattern, tone and verification report. Keep outputs in `out/`.
 - `npm run studio`: local preview editor. Keep it local; do not expose it publicly.
 - `npm run build`: local bundle verification, not deployment.
 - `npm run render:job`, `master:audio`, `pii:scan`, `redact`, `archive`: finishing tools, see the
   [engine reference](engine/README.md). A remote `--out` needs an explicit `--publish`.
 
 The first render downloads a browser runtime and fonts. FFmpeg/ffprobe are needed for
-lesson cutting and synthetic footage; Python is optional for local transcription.
+lesson cutting and synthetic footage. The reel planner uses Python's standard library.
+Local transcription has separate optional dependencies.
 Install optional tools only when the task needs them, following the setup guide.
 
 - `src/Root.tsx` registers compositions and neutral preview defaults.
 - `engine/remotion/` contains reusable React video components.
 - `engine/pipeline/` contains native ESM Node wrappers and optional Python transcription.
-- `engine/examples/` contains invented, public example inputs.
+- `engine/examples/` and `engine/pipeline/reel-styles/example/` contain invented example inputs.
 - `scripts/` and `tests/` contain demo, hygiene and verification tooling.
 
 Keep per-job copy, colors, logos and edit choices in ignored `brand-props/` JSON, not

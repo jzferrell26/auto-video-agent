@@ -1,0 +1,8 @@
+{
+  "words": [
+    { "text": "Mix", "startMs": 100, "endMs": 460 },
+    { "text": "today", "startMs": 1050, "endMs": 1360 },
+    { "text": "only", "startMs": 1420, "endMs": 1760 },
+    { "text": "teal", "startMs": 2300, "endMs": 2660 }
+  ]
+}

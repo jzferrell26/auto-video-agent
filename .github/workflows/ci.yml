@@ -49,6 +49,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run demo
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm run demo:creator
+      - run: npm run demo:cut
 
   python:
     name: Python syntax
@@ -62,3 +65,4 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m py_compile engine/pipeline/transcribe.py engine/pipeline/transcribe_full.py
+      - run: python -I tests/test_reel_planner.py
